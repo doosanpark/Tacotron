@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(tree:*)",
+      "Bash(pip install:*)",
+      "Bash(winget install:*)",
+      "Bash(choco install:*)",
+      "Bash(python train_tacotron.py:*)",
+      "Bash(where:*)",
+      "Bash(espeak-ng:*)",
+      "Bash(dir:*)",
+      "Bash(nul)",
+      "Bash(python prepare_kss_metadata.py:*)",
+      "Bash(python -c:*)",
+      "Bash(nvidia-smi:*)",
+      "Bash(pip uninstall:*)",
+      "Bash(data/kss/train_small.txt)",
+      "Bash(data/kss/val_small.txt)",
+      "Bash(python preprocess_features.py:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

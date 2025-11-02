@@ -1,0 +1,56 @@
+# Tacotron2 configuration for English (LJ Speech)
+
+# Model configuration
+model:
+  n_mel_channels: 80
+  encoder_embedding_dim: 512
+  decoder_rnn_dim: 1024
+
+# Audio processing
+audio:
+  sample_rate: 22050
+  n_fft: 1024
+  hop_length: 256
+  win_length: 1024
+  n_mels: 80
+  fmin: 0.0
+  fmax: 8000.0
+  ref_level_db: 20.0
+  min_level_db: -100.0
+
+# Data paths
+data:
+  train_dir: ./data/ljspeech/wavs
+  train_metadata: ./data/ljspeech/train.txt
+  val_dir: ./data/ljspeech/wavs
+  val_metadata: ./data/ljspeech/val.txt
+  language: en
+
+# Training configuration
+training:
+  batch_size: 32
+  num_epochs: 500
+  learning_rate: 1e-3
+  weight_decay: 1e-6
+  num_workers: 4
+  save_interval: 10
+  checkpoint_dir: ./checkpoints/tacotron2_en
+  log_dir: ./logs/tacotron2_en
+
+# GST configuration (optional)
+gst:
+  n_mel_channels: 80
+  ref_enc_filters: [32, 32, 64, 64, 128, 128]
+  ref_enc_kernel_size: 3
+  ref_enc_stride: 2
+  ref_enc_pad: 1
+  ref_enc_gru_size: 128
+  token_num: 10
+  token_embedding_size: 256
+  num_heads: 8
+
+# Analysis heads configuration
+analysis:
+  freeze_encoder: true
+  freeze_gst: true
+  num_emotions: 7

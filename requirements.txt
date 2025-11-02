@@ -1,0 +1,2 @@
+# Audio processing
+praat-parselmouth>=0.4.3
